@@ -1,0 +1,23 @@
+name: Build DS2 Docker Tar
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and Save Docker Image
+        run: |
+          docker build -t ds2-mobility-copilot:1.0.0 .
+          docker save -o ds2-mobility-copilot.tar ds2-mobility-copilot:1.0.0
+
+      - name: Upload Docker Tar Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds2-mobility-copilot-image
+          path: ds2-mobility-copilot.tar
